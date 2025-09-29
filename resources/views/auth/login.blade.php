@@ -4,11 +4,12 @@
 
 @section('content')
 <!-- Login Page with Government Design -->
-<div class="min-h-screen bg-gradient-to-br from-gov-blue via-blue-800 to-blue-900 relative overflow-hidden">
+<div class="min-h-screen bg-gradient-to-br from-[#1d4ed8] via-[#173cc2] to-[#10248f] relative overflow-hidden">
     <!-- Background Elements -->
-    <div class="absolute top-0 left-0 w-96 h-96 bg-gov-gold/10 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-blue-600/5 rounded-full blur-2xl"></div>
+    <div class="absolute inset-0 bg-white/5 mix-blend-soft-light"></div>
+    <div class="absolute top-[-10rem] left-[-6rem] w-[36rem] h-[36rem] bg-white/12 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-[-8rem] right-[-6rem] w-[32rem] h-[32rem] bg-[#0f2c9c]/35 rounded-full blur-3xl"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[18rem] h-[18rem] bg-white/8 rounded-full blur-2xl"></div>
     
     <!-- Content Container -->
     <div class="relative min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
@@ -18,7 +19,7 @@
                 <!-- Header Section -->
                 <div class="text-center mb-8">
                     <!-- Logo/Icon -->
-                    <div class="mx-auto w-20 h-20 bg-gradient-to-br from-gov-blue to-blue-800 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                    <div class="mx-auto w-20 h-20 bg-[#2563eb] rounded-2xl flex items-center justify-center mb-6 shadow-md">
                         <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
                         </svg>
@@ -97,38 +98,16 @@
 
                     <!-- Login Button -->
                     <div class="pt-4">
-                        <button type="submit" class="group relative w-full overflow-hidden">
-                            <!-- Background with gradient and glow effect -->
-                            <div class="absolute inset-0 bg-gradient-to-r from-gov-blue via-blue-700 to-blue-800 rounded-2xl"></div>
-                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                            
-                            <!-- Button content -->
-                            <div class="relative flex items-center justify-center py-4 px-6 text-white font-bold text-lg tracking-wide transition-all duration-300 group-hover:scale-[1.02]">
-                                <!-- Icon -->
-                                <div class="absolute left-6 flex items-center">
-                                    <div class="w-6 h-6 bg-white/20 rounded-lg flex items-center justify-center group-hover:bg-white/30 transition-colors duration-300">
-                                        <svg class="h-4 w-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
-                                        </svg>
-                                    </div>
-                                </div>
-                                
-                                <!-- Text -->
-                                <span class="relative">Masuk ke Akun</span>
-                                
-                                <!-- Arrow icon -->
-                                <div class="absolute right-6 flex items-center">
-                                    <svg class="h-5 w-5 text-white/80 group-hover:text-white group-hover:translate-x-1 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                                    </svg>
-                                </div>
-                            </div>
-                            
-                            <!-- Bottom border accent -->
-                            <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-gov-gold via-yellow-400 to-gov-gold opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
-                            
-                            <!-- Shadow -->
-                            <div class="absolute inset-0 rounded-2xl shadow-lg group-hover:shadow-2xl transition-shadow duration-300"></div>
+                        <button type="submit" class="group w-full inline-flex items-center justify-center gap-4 px-6 py-4 bg-gradient-to-r from-[#2563eb] via-[#1d4ed8] to-[#0b3bc1] text-white font-bold text-lg rounded-2xl shadow-md transition-all duration-200 hover:shadow-lg hover:from-[#1d4ed8] hover:via-[#1b44b8] hover:to-[#0a329f]">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 group-hover:bg-white/20 transition-colors duration-200">
+                                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                            <span>Masuk ke Akun</span>
+                            <svg class="h-5 w-5 text-white/80 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
                         </button>
                     </div>
 

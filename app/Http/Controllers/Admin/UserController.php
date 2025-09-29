@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -31,11 +32,70 @@ class UserController extends Controller
         return view('admin.users.index', compact('users'));
     }
 
-    public function show(User $user)
+    public function show(Request $request, User $user)
     {
         $user->load(['company', 'applications.job.company']);
-        
-        return view('admin.users.show', compact('user'));
+
+        if ($request->expectsJson()) {
+            $baseData = [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'role' => $user->role,
+                'formatted_role' => ucfirst(str_replace('_', ' ', $user->role)),
+                'joined_at' => $user->created_at?->format('d M Y'),
+                'last_updated_at' => $user->updated_at?->format('d M Y H:i'),
+            ];
+
+            $additional = [];
+
+            if ($user->isUmkm()) {
+                $additional['company'] = $user->company ? [
+                    'name' => $user->company->name,
+                    'industry' => $user->company->industry,
+                    'address' => $user->company->address,
+                    'created_at' => $user->company->created_at?->format('d M Y'),
+                ] : null;
+                $additional['statistics'] = [
+                    'jobs_count' => $user->company?->jobs()->count() ?? 0,
+                    'applications_count' => $user->company?->jobs()->withCount('applications')->get()->sum('applications_count') ?? 0,
+                ];
+            }
+
+            if ($user->isJobseeker()) {
+                $additional['statistics'] = [
+                    'applications_total' => $user->applications()->count(),
+                    'applications_processed' => $user->applications()->where('status', 'diproses')->count(),
+                    'applications_success' => $user->applications()->where('status', 'diterima')->count(),
+                ];
+
+                $additional['recent_applications'] = $user->applications()
+                    ->with('job.company')
+                    ->latest()
+                    ->take(3)
+                    ->get()
+                    ->map(function ($application) {
+                        return [
+                            'job_title' => $application->job->title ?? '-',
+                            'company_name' => $application->job->company->name ?? '-',
+                            'status' => $application->status,
+                            'submitted_at' => $application->created_at?->format('d M Y'),
+                        ];
+                    });
+            }
+
+            if ($user->isSuperAdmin()) {
+                $additional['statistics'] = [
+                    'managed_since' => $user->created_at?->diffForHumans(),
+                ];
+            }
+
+            return response()->json([
+                'data' => array_merge($baseData, $additional),
+            ]);
+        }
+
+        return redirect()->route('admin.users.index');
     }
 
     public function create()
@@ -64,9 +124,20 @@ class UserController extends Controller
             ->with('success', 'User berhasil dibuat.');
     }
 
-    public function edit(User $user)
+    public function edit(Request $request, User $user)
     {
-        return view('admin.users.edit', compact('user'));
+        if ($request->expectsJson()) {
+            return response()->json([
+                'data' => [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'role' => $user->role,
+                ],
+            ]);
+        }
+
+        return redirect()->route('admin.users.index');
     }
 
     public function update(Request $request, User $user)
@@ -89,6 +160,20 @@ class UserController extends Controller
         }
 
         $user->update($data);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'User berhasil diperbarui.',
+                'data' => [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'role' => $user->role,
+                    'formatted_role' => ucfirst(str_replace('_', ' ', $user->role)),
+                    'updated_at' => $user->updated_at?->format('d M Y H:i'),
+                ],
+            ]);
+        }
 
         return redirect()->route('admin.users.index')
             ->with('success', 'User berhasil diperbarui.');

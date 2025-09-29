@@ -3,6 +3,18 @@
 @section('content')
 <div class="min-h-screen bg-gray-50 py-8">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="mb-6 flex items-center text-sm text-gray-500">
+            <a href="{{ route('umkm.dashboard') }}" class="hover:text-gov-blue transition-colors">Dashboard UMKM</a>
+            <svg class="mx-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            <a href="{{ route('umkm.applications.index') }}" class="hover:text-gov-blue transition-colors">Lamaran Masuk</a>
+            <svg class="mx-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            <span class="text-gray-900 font-medium">Detail Lamaran</span>
+        </nav>
+
         <!-- Header -->
         <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 mb-8">
             <div class="flex items-center justify-between mb-6">
@@ -200,7 +212,7 @@
                             </select>
                         </div>
                         
-                        <button type="submit" class="w-full px-4 py-3 bg-gov-blue text-white font-semibold rounded-xl hover:bg-blue-700 transition-colors">
+                        <button type="submit" class="w-full px-4 py-3 bg-blue-600 text-white font-semibold rounded-xl shadow-sm transition-all duration-200 hover:bg-blue-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
                             Update Status
                         </button>
                     </form>

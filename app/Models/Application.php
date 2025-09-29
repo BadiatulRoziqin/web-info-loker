@@ -14,6 +14,24 @@ class Application extends Model
         'user_id',
         'cv_file',
         'status',
+        'full_name',
+        'phone',
+        'birth_date',
+        'gender',
+        'address',
+        'education_level',
+        'institution',
+        'major',
+        'graduation_year',
+        'work_experience',
+        'skills',
+        'expected_salary',
+    ];
+
+    protected $casts = [
+        'birth_date' => 'date',
+        'work_experience' => 'array',
+        'graduation_year' => 'integer',
     ];
 
     /**

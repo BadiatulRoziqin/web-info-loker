@@ -149,3 +149,9 @@ Super Admin berfungsi sebagai pengelola platform, UMKM dapat memposting lowongan
 ✅ Moderasi & Statistik (Super Admin, opsional)  
 
 🚧 Fitur tambahan dapat dikembangkan sesuai kebutuhan.
+
+---
+
+## 🛠 Pembaruan Terbaru
+- 29 Sep 2025 — Modal interaktif pada halaman `admin/users` untuk aksi **Lihat** & **Edit** lengkap dengan validasi aman dan AJAX.
+- 29 Sep 2025 — Perbaikan bug lamaran jobseeker pertama kali & penyempurnaan default ekspektasi gaji.

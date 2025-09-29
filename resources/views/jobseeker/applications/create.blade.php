@@ -210,8 +210,10 @@
                     
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">Ekspektasi Gaji</label>
-                        <input type="text" name="expected_salary" value="{{ old('expected_salary') }}" 
-                               placeholder="Contoh: 4000000"
+                        <input type="text" name="expected_salary" value="{{ old('expected_salary') }}"
+                               placeholder="Contoh: 30.000.000"
+                               data-expected-salary-input
+                               inputmode="numeric"
                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-blue focus:border-transparent @error('expected_salary') border-red-500 @enderror">
                         @error('expected_salary')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -254,6 +256,48 @@
 
 <script>
 let experienceCount = 1;
+
+const sanitizeSalary = (value) => (value || '').toString().replace(/\D/g, '');
+const formatSalary = (value) => value ? value.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+
+const expectedSalaryInput = document.querySelector('[data-expected-salary-input]');
+let defaultExpectedSalary = '';
+
+if (expectedSalaryInput) {
+    defaultExpectedSalary = sanitizeSalary(expectedSalaryInput.dataset.defaultSalary || '');
+
+    const applyFormattedSalary = (rawValue) => {
+        const sanitized = sanitizeSalary(rawValue);
+        if (sanitized) {
+            expectedSalaryInput.value = formatSalary(sanitized);
+            expectedSalaryInput.dataset.rawValue = sanitized;
+        } else {
+            expectedSalaryInput.value = '';
+            expectedSalaryInput.dataset.rawValue = '';
+        }
+    };
+
+    if (sanitizeSalary(expectedSalaryInput.value)) {
+        applyFormattedSalary(expectedSalaryInput.value);
+    } else if (defaultExpectedSalary) {
+        applyFormattedSalary(defaultExpectedSalary);
+    }
+
+    expectedSalaryInput.addEventListener('input', () => {
+        const sanitized = sanitizeSalary(expectedSalaryInput.value);
+        expectedSalaryInput.value = formatSalary(sanitized);
+        expectedSalaryInput.dataset.rawValue = sanitized;
+    });
+
+    expectedSalaryInput.addEventListener('blur', () => {
+        const sanitized = sanitizeSalary(expectedSalaryInput.value);
+        if (!sanitized && defaultExpectedSalary) {
+            applyFormattedSalary(defaultExpectedSalary);
+        } else {
+            applyFormattedSalary(sanitized);
+        }
+    });
+}
 
 // Handle no experience checkbox
 document.getElementById('no-experience').addEventListener('change', function() {
@@ -312,6 +356,14 @@ document.getElementById('add-experience').addEventListener('click', function() {
 
 // Form validation on submit
 document.querySelector('form').addEventListener('submit', function(e) {
+    if (expectedSalaryInput) {
+        let sanitizedSalary = sanitizeSalary(expectedSalaryInput.value);
+        if (!sanitizedSalary && defaultExpectedSalary) {
+            sanitizedSalary = defaultExpectedSalary;
+        }
+        expectedSalaryInput.value = sanitizedSalary;
+    }
+
     const requiredFields = [
         'full_name', 'phone', 'birth_date', 'gender', 'address',
         'education_level', 'institution', 'graduation_year', 'cv_file'
@@ -333,6 +385,11 @@ document.querySelector('form').addEventListener('submit', function(e) {
         e.preventDefault();
         alert('Mohon lengkapi semua field yang bertanda * (wajib) sebelum mengirim lamaran.');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (expectedSalaryInput) {
+            const restoreValue = sanitizeSalary(expectedSalaryInput.value || defaultExpectedSalary);
+            expectedSalaryInput.value = formatSalary(restoreValue);
+        }
     }
 });
 </script>

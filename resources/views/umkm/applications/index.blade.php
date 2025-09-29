@@ -7,6 +7,14 @@
     <!-- Header -->
     <div class="bg-white shadow">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <nav class="text-sm text-gray-500 mb-3 flex items-center">
+                <a href="{{ route('umkm.dashboard') }}" class="hover:text-gov-blue transition-colors">Dashboard UMKM</a>
+                <svg class="mx-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+                <span class="text-gray-900 font-medium">Lamaran Masuk</span>
+            </nav>
+
             <div class="flex items-center justify-between">
                 <div>
                     <h1 class="text-2xl font-bold text-gray-900">Kelola Pelamar</h1>

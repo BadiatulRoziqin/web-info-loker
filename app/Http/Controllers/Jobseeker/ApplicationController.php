@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Jobseeker;
 
+use App\Helpers\SalaryHelper;
 use App\Http\Controllers\Controller;
+use App\Mail\ApplicationSubmitted;
 use App\Models\Application;
 use App\Models\Job;
 use Illuminate\Http\Request;
@@ -31,7 +33,14 @@ class ApplicationController extends Controller
             ->first();
 
         if ($existingApplication) {
-            return redirect()->back()->with('error', 'Anda sudah melamar untuk lowongan ini.');
+            return redirect()->route('jobs.show', $job)
+                ->with('error', 'Anda sudah melamar untuk lowongan ini.');
+        }
+
+        if ($request->filled('expected_salary')) {
+            $request->merge([
+                'expected_salary' => (string) SalaryHelper::toNumeric($request->expected_salary),
+            ]);
         }
 
         $request->validate([
@@ -99,7 +108,8 @@ class ApplicationController extends Controller
             \Log::error('Failed to send application notification email: ' . $e->getMessage());
         }
 
-        return redirect()->back()->with('success', 'Lamaran berhasil dikirim!');
+        return redirect()->route('jobs.show', $job)
+            ->with('success', 'Lamaran Anda sudah diterima dan sedang diproses oleh tim perekrut. Pantau statusnya melalui Dashboard Pencari Kerja.');
     }
 
     public function index(Request $request)
