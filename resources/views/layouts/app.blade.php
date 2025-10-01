@@ -10,6 +10,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-loker.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
     
     <!-- Scripts -->
@@ -24,16 +25,13 @@
                 <div class="flex items-center">
                     <a href="{{ route('home') }}" class="flex items-center">
                         <div class="flex-shrink-0">
-                            <div class="h-12 w-12 bg-yellow-400 rounded-lg flex items-center justify-center">
-                                <svg class="h-8 w-8 text-blue-900" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M12 14l9-5-9-5-9 5 9 5z"/>
-                                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
-                                </svg>
+                            <div class="h-12 w-12 bg-white rounded-lg flex items-center justify-center p-1">
+                                <img src="{{ asset('images/logo-loker.png') }}" alt="Logo UMKM" class="h-10 w-10 object-contain">
                             </div>
                         </div>
                         <div class="ml-4">
                             <h1 class="text-xl font-bold text-white">Sistem Informasi Rekrutmen UMKM</h1>
-                            <p class="text-blue-200 text-sm">Kementerian Koperasi dan UKM RI</p>
+                            <p class="text-blue-200 text-sm">Menghubungkan UMKM dengan Tenaga Kerja Berkualitas</p>
                         </div>
                     </a>
                 </div>
@@ -247,65 +245,22 @@
     <!-- Footer -->
     <footer class="bg-blue-900 border-t-4 border-yellow-400">
         <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div class="col-span-1 md:col-span-2">
+            <div class="grid grid-cols-1 gap-8">
+                <div id="kontak">
                     <div class="flex items-center mb-4">
-                        <div class="h-10 w-10 bg-yellow-400 rounded-lg flex items-center justify-center">
-                            <svg class="h-6 w-6 text-blue-900" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M12 14l9-5-9-5-9 5 9 5z"/>
-                                <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
-                            </svg>
+                        <div class="h-12 w-12 bg-white rounded-lg flex items-center justify-center p-1">
+                            <img src="{{ asset('images/logo-loker.png') }}" alt="Logo UMKM" class="h-10 w-10 object-contain">
                         </div>
                         <div class="ml-3">
                             <span class="text-lg font-bold text-white">Sistem Informasi Rekrutmen UMKM</span>
                         </div>
                     </div>
                     <p class="text-blue-200 text-sm leading-relaxed">
-                        Platform resmi Kementerian Koperasi dan UKM untuk menghubungkan UMKM dengan tenaga kerja berkualitas guna mendukung pertumbuhan ekonomi nasional.
+                        Platform resmi untuk menghubungkan UMKM dengan tenaga kerja berkualitas guna mendukung pertumbuhan ekonomi nasional.
                     </p>
-                    <div class="mt-4 flex items-center text-blue-200 text-sm">
-                        <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                        Jakarta, Indonesia
-                    </div>
-                </div>
-                
-                <div>
-                    <h3 class="text-sm font-bold text-yellow-400 tracking-wider uppercase mb-4">Layanan UMKM</h3>
-                    <ul class="space-y-3">
-                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors duration-200 text-sm">Registrasi UMKM</a></li>
-                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors duration-200 text-sm">Posting Lowongan</a></li>
-                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors duration-200 text-sm">Manajemen Pelamar</a></li>
-                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors duration-200 text-sm">Panduan Rekrutmen</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h3 class="text-sm font-bold text-yellow-400 tracking-wider uppercase mb-4">Layanan Pencaker</h3>
-                    <ul class="space-y-3">
-                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors duration-200 text-sm">Pencarian Kerja</a></li>
-                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors duration-200 text-sm">Pelatihan Online</a></li>
-                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors duration-200 text-sm">Konsultasi Karir</a></li>
-                        <li><a href="#" class="text-blue-200 hover:text-white transition-colors duration-200 text-sm">Sertifikasi Kompetensi</a></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="mt-8 pt-8 border-t border-blue-800">
-                <div class="flex flex-col md:flex-row justify-between items-center">
-                    <div class="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-8">
-                        <p class="text-blue-200 text-sm">&copy; 2024 Kementerian Koperasi dan UKM Republik Indonesia</p>
-                        <div class="flex space-x-6 text-sm">
-                            <a href="#" class="text-blue-200 hover:text-white transition-colors duration-200">Kebijakan Privasi</a>
-                            <a href="#" class="text-blue-200 hover:text-white transition-colors duration-200">Syarat & Ketentuan</a>
-                            <a href="#" class="text-blue-200 hover:text-white transition-colors duration-200">Bantuan</a>
-                        </div>
-                    </div>
-                    <div class="mt-4 md:mt-0">
-                        <p class="text-blue-300 text-xs">Versi 1.0 | Build {{ date('Y.m') }}</p>
-                    </div>
+                    <p class="mt-4 text-blue-200 text-sm">
+                        &copy; 2025 Kementerian Koperasi dan UKM Republik Indonesia
+                    </p>
                 </div>
             </div>
         </div>

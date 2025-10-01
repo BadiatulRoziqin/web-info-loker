@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Masuk ke Akun Anda')
 
@@ -19,10 +19,8 @@
                 <!-- Header Section -->
                 <div class="text-center mb-8">
                     <!-- Logo/Icon -->
-                    <div class="mx-auto w-20 h-20 bg-[#2563eb] rounded-2xl flex items-center justify-center mb-6 shadow-md">
-                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
-                        </svg>
+                    <div class="mx-auto w-20 h-20 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-lg border border-blue-100">
+                        <img src="{{ asset('images/logo-loker.png') }}" alt="Logo Loker" class="w-14 h-14 object-contain">
                     </div>
                     
                     <!-- Title -->
@@ -78,7 +76,7 @@
                             @enderror
                         </div>
 
-                        <!-- Remember & Forgot Password -->
+                        <!-- Remember -->
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
                                 <input id="remember" name="remember" type="checkbox" 
@@ -86,12 +84,6 @@
                                 <label for="remember" class="ml-3 block text-sm text-gray-700 font-medium">
                                     Ingat saya
                                 </label>
-                            </div>
-
-                            <div class="text-sm">
-                                <a href="#" class="font-semibold text-gov-blue hover:text-blue-800 transition-colors duration-200">
-                                    Lupa password?
-                                </a>
                             </div>
                         </div>
                     </div>
@@ -109,35 +101,6 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                             </svg>
                         </button>
-                    </div>
-
-                    <!-- Demo Accounts Section -->
-                    <div class="mt-8">
-                        <div class="relative">
-                            <div class="absolute inset-0 flex items-center">
-                                <div class="w-full border-t border-gray-200"></div>
-                            </div>
-                            <div class="relative flex justify-center text-sm">
-                                <span class="px-4 bg-white text-gray-500 font-medium">Akun Demo</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-6 bg-gray-50 rounded-xl p-4">
-                            <div class="text-xs text-gray-600 space-y-2">
-                                <div class="flex justify-between items-center py-1">
-                                    <span class="font-semibold text-gray-700">Super Admin:</span>
-                                    <span class="font-mono">admin@webloker.com / password</span>
-                                </div>
-                                <div class="flex justify-between items-center py-1">
-                                    <span class="font-semibold text-gray-700">UMKM:</span>
-                                    <span class="font-mono">budi@warungmaju.com / password</span>
-                                </div>
-                                <div class="flex justify-between items-center py-1">
-                                    <span class="font-semibold text-gray-700">Jobseeker:</span>
-                                    <span class="font-mono">ahmad.rizki@gmail.com / password</span>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </form>
             </div>

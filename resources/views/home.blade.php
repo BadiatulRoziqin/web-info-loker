@@ -4,7 +4,7 @@
 
 @section('content')
 <!-- Hero Section -->
-<div class="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 overflow-hidden">
+<div id="tentang" class="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 overflow-hidden">
     <!-- Enhanced Background Pattern -->
     <div class="absolute inset-0 bg-gradient-to-r from-yellow-400/8 via-yellow-300/5 to-transparent"></div>
     <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"%3E%3Cg fill="%23ffffff" fill-opacity="0.02"%3E%3Cpath d="M30 30c0 16.5-13.5 30-30 30s-30-13.5-30-30 13.5-30 30-30 30 13.5 30 30z"/%3E%3C/g%3E%3C/svg%3E')]"></div>
@@ -13,15 +13,6 @@
     
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-28">
         <div class="text-center">
-            <!-- Enhanced Government Badge - Mobile Optimized -->
-            <div class="inline-flex items-center bg-white/15 backdrop-blur-md rounded-full px-4 sm:px-8 py-3 sm:py-4 mb-8 md:mb-12 border border-white/20 shadow-2xl max-w-xs sm:max-w-none mx-auto">
-                <div class="h-6 w-6 sm:h-8 sm:w-8 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-full flex items-center justify-center mr-2 sm:mr-4 shadow-lg flex-shrink-0">
-                    <svg class="h-3 w-3 sm:h-5 sm:w-5 text-blue-900" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                    </svg>
-                </div>
-                <span class="text-white font-bold text-xs sm:text-base tracking-wide text-center leading-tight">Platform Resmi Kementerian Koperasi dan UKM RI</span>
-            </div>
             
             <!-- Enhanced Title - Mobile Optimized -->
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-black mb-6 md:mb-8 text-white leading-[0.9] tracking-tight">
@@ -40,7 +31,7 @@
             
             <!-- Enhanced CTA Buttons - Mobile Optimized -->
             <div class="flex flex-col sm:flex-row gap-4 md:gap-8 justify-center items-center mb-12 md:mb-16 px-4">
-                <a href="{{ route('register') }}?role=jobseeker" class="group relative bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-blue-900 font-bold py-4 md:py-6 px-8 md:px-12 rounded-2xl text-lg md:text-xl transition-all duration-300 shadow-2xl hover:shadow-yellow-500/25 transform hover:-translate-y-2 flex items-center w-full sm:min-w-[280px] justify-center">
+                <a href="{{ route('jobs.index') }}" class="group relative bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-blue-900 font-bold py-4 md:py-6 px-8 md:px-12 rounded-2xl text-lg md:text-xl transition-all duration-300 shadow-2xl hover:shadow-yellow-500/25 transform hover:-translate-y-2 flex items-center w-full sm:min-w-[280px] justify-center">
                     <div class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent rounded-2xl"></div>
                     <svg class="w-5 h-5 md:w-7 md:h-7 mr-2 md:mr-4 group-hover:scale-110 transition-transform duration-300 relative z-10" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
@@ -83,7 +74,7 @@
 </div>
 
 <!-- Statistics Section -->
-<div class="relative bg-gradient-to-br from-gray-50 via-white to-blue-50/30 py-28 overflow-hidden">
+<div id="sertifikasi" class="relative bg-gradient-to-br from-gray-50 via-white to-blue-50/30 py-28 overflow-hidden">
     <!-- Background Elements -->
     <div class="absolute top-0 left-1/4 w-96 h-96 bg-yellow-400/5 rounded-full blur-3xl"></div>
     <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-400/5 rounded-full blur-3xl"></div>
@@ -351,7 +342,7 @@
 </div>
 
 <!-- How It Works Section -->
-<div class="bg-gray-50 py-20">
+<div id="panduan" class="bg-gray-50 py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
             <div class="inline-flex items-center bg-blue-50 rounded-full px-4 py-2 mb-4">
@@ -415,88 +406,84 @@
 </div>
 
 <!-- CTA Section -->
-<div class="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 overflow-hidden">
-    <!-- Enhanced Background Elements -->
-    <div class="absolute inset-0 bg-gradient-to-r from-yellow-400/8 via-yellow-300/5 to-transparent"></div>
-    <div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"%3E%3Cg fill="%23ffffff" fill-opacity="0.02"%3E%3Cpath d="M40 40c0 22-18 40-40 40s-40-18-40-40 18-40 40-40 40 18 40 40z"/%3E%3C/g%3E%3C/svg%3E')]"></div>
-    <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-yellow-400/3 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-blue-400/3 rounded-full blur-3xl"></div>
-    
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
-        <div class="text-center">
-            <!-- Enhanced Government Badge -->
-            <div class="inline-flex items-center bg-white/15 backdrop-blur-md rounded-full px-10 py-5 mb-12 border border-white/20 shadow-2xl">
-                <div class="h-10 w-10 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-full flex items-center justify-center mr-4 shadow-lg">
-                    <svg class="w-6 h-6 text-blue-900" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
-                    </svg>
-                </div>
-                <span class="text-white font-black text-xl tracking-wide">Platform Resmi Kementerian Koperasi dan UKM RI</span>
-            </div>
-            
-            <!-- Enhanced Title -->
-            <h2 class="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-10 leading-[0.9] tracking-tight">
-                <span class="block">Bergabunglah dengan</span>
-                <span class="bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-500 bg-clip-text text-transparent block mt-2">
-                    Ekosistem Ketenagakerjaan UMKM
-                </span>
-            </h2>
-            
-            <!-- Enhanced Subtitle -->
-            <p class="text-2xl md:text-3xl text-blue-100 mb-16 max-w-5xl mx-auto leading-relaxed font-light">
-                Wujudkan <span class="text-yellow-200 font-medium">visi Indonesia maju</span> melalui pemberdayaan UMKM dan penciptaan lapangan kerja berkualitas. 
-                <br class="hidden md:block">
-                Bersama kita membangun ekonomi yang kuat dan berkelanjutan.
-            </p>
-            
-            <!-- Enhanced CTA Buttons -->
-            <div class="flex flex-col sm:flex-row gap-8 justify-center items-center mb-20">
-                <a href="{{ route('register') }}" class="group relative bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-blue-900 font-black py-7 px-14 rounded-3xl text-2xl transition-all duration-300 shadow-2xl hover:shadow-yellow-500/25 transform hover:-translate-y-3 flex items-center min-w-[320px] justify-center">
-                    <div class="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent rounded-3xl"></div>
-                    <svg class="w-8 h-8 mr-4 group-hover:scale-110 transition-transform duration-300 relative z-10" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
-                    </svg>
-                    <span class="relative z-10">Mulai Bergabung Sekarang</span>
-                </a>
-                <a href="{{ route('jobs.index') }}" class="group relative bg-transparent border-3 border-white/30 hover:border-white hover:bg-white hover:text-blue-900 text-white font-black py-7 px-14 rounded-3xl text-2xl transition-all duration-300 backdrop-blur-sm flex items-center min-w-[320px] justify-center">
-                    <svg class="w-8 h-8 mr-4 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
-                    </svg>
-                    Eksplorasi Peluang Kerja
-                </a>
-            </div>
-            
-            <!-- Enhanced Trust Indicators -->
-            <div class="bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-sm rounded-3xl p-10 border border-white/20 shadow-2xl">
-                <p class="text-yellow-200 text-lg font-bold mb-8 tracking-wide">Dipercaya oleh Seluruh Indonesia:</p>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="flex flex-col items-center bg-white/5 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
-                        <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl flex items-center justify-center mb-4">
-                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm3 5a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1z" clip-rule="evenodd"/>
-                            </svg>
+<div id="konsultasi" class="relative bg-gradient-to-br from-blue-900 via-blue-800 to-blue-900 overflow-hidden">
+    <div class="absolute inset-0">
+        <div class="absolute inset-0 bg-gradient-to-r from-yellow-400/10 via-transparent to-blue-500/10"></div>
+        <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-yellow-400/10 blur-3xl"></div>
+        <div class="absolute -bottom-32 -left-32 w-[28rem] h-[28rem] rounded-full bg-blue-500/10 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-6xl xl:max-w-7xl mx-auto px-6 lg:px-12 py-28 lg:py-32">
+        <div class="rounded-3xl border border-white/15 bg-white/5 backdrop-blur-xl shadow-[0_30px_80px_rgba(15,23,42,0.45)] overflow-hidden">
+            <div class="px-6 py-10 md:px-16 md:py-16 lg:py-20">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12">
+                    <div class="lg:max-w-xl text-center lg:text-left"><h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                            Transformasikan proses rekrutmen UMKM Anda dengan solusi digital terpercaya
+                        </h2>
+
+                        <p class="mt-6 text-lg md:text-xl text-blue-100/90 leading-relaxed">
+                            Bangun fondasi ketenagakerjaan yang tangguh bersama ribuan UMKM dan ratusan ribu talenta profesional. Kami hadir untuk memastikan setiap proses rekrutmen berlangsung cepat, terukur, dan akuntabel.
+                        </p>
+
+                        <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+                            <a href="{{ route('register') }}" class="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 text-blue-900 font-bold text-lg px-7 py-4 shadow-[0_20px_45px_rgba(250,204,21,0.35)] hover:shadow-[0_25px_55px_rgba(250,204,21,0.45)] transition-all duration-300">
+                                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/></svg>
+                                Mulai Bergabung Sekarang
+                            </a>
+                            <a href="{{ route('jobs.index') }}" class="inline-flex items-center justify-center rounded-2xl border border-white/40 text-white text-lg font-semibold px-7 py-4 hover:bg-white/10 transition-all duration-300">
+                                <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+                                Eksplorasi Peluang Kerja
+                            </a>
                         </div>
-                        <div class="text-4xl font-black text-white mb-2">10,000+</div>
-                        <div class="text-yellow-200 font-bold text-lg">UMKM Terdaftar</div>
                     </div>
-                    <div class="flex flex-col items-center bg-white/5 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
-                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-4">
-                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M9 12a3 3 0 003-3a3 3 0 00-3-3a3 3 0 00-3 3a3 3 0 003 3z"/>
-                                <path d="M9 14a6.978 6.978 0 00-6.936 6H15.936A6.978 6.978 0 009 14z"/>
-                            </svg>
+
+                    <div class="lg:w-[420px] xl:w-[460px] bg-blue-900/40 border border-white/10 rounded-3xl p-8 md:p-10 shadow-inner">
+                        <div class="grid grid-cols-1 gap-6">
+                            <div class="group rounded-2xl border border-white/15 bg-white/8 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-yellow-300/60">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-yellow-500 to-yellow-600 flex items-center justify-center text-white shadow-lg">
+                                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm3 5a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-2xl font-black text-white">10.000+</div>
+                                            <div class="text-sm text-yellow-200/80 font-semibold">UMKM Terverifikasi</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-white/50">Real-time</span>
+                                </div>
+                            </div>
+
+                            <div class="group rounded-2xl border border-white/15 bg-white/8 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300/60">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white shadow-lg">
+                                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9 12a3 3 0 003-3 3 3 0 10-6 0 3 3 0 003 3z"/><path d="M9 14a6.978 6.978 0 00-6.936 6H15.936A6.978 6.978 0 009 14z"/></svg>
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-2xl font-black text-white">500.000+</div>
+                                            <div class="text-sm text-blue-100/80 font-semibold">Talenta Tersedia</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-white/50">Verified</span>
+                                </div>
+                            </div>
+
+                            <div class="group rounded-2xl border border-white/15 bg-white/8 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-green-300/60">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white shadow-lg">
+                                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                                        </div>
+                                        <div class="ml-4">
+                                            <div class="text-2xl font-black text-white">34</div>
+                                            <div class="text-sm text-green-100/80 font-semibold">Provinsi Terjangkau</div>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-white/50">Nasional</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="text-4xl font-black text-white mb-2">500,000+</div>
-                        <div class="text-blue-200 font-bold text-lg">Tenaga Kerja</div>
-                    </div>
-                    <div class="flex flex-col items-center bg-white/5 rounded-2xl p-6 backdrop-blur-sm border border-white/10">
-                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mb-4">
-                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                            </svg>
-                        </div>
-                        <div class="text-4xl font-black text-white mb-2">34</div>
-                        <div class="text-green-200 font-bold text-lg">Provinsi</div>
                     </div>
                 </div>
             </div>

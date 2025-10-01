@@ -22,14 +22,19 @@ class ApplicationController extends Controller
                 $q->where('company_id', $company->id);
             });
 
+        // Debug: Log the request parameters
+        \Log::info('Filter Request:', $request->all());
+
         // Filter by status
-        if ($request->has('status') && $request->status !== '') {
+        if ($request->filled('status')) {
             $query->where('status', $request->status);
+            \Log::info('Filtering by status:', [$request->status]);
         }
 
         // Filter by job
-        if ($request->has('job_id') && $request->job_id !== '') {
+        if ($request->filled('job_id')) {
             $query->where('job_id', $request->job_id);
+            \Log::info('Filtering by job_id:', [$request->job_id]);
         }
 
         $applications = $query->orderBy('created_at', 'desc')->paginate(15);

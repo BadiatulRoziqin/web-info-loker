@@ -3,103 +3,388 @@
 @section('title', 'Kelola Perusahaan')
 
 @section('content')
-<div class="min-h-screen bg-gray-50 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Header -->
-        <div class="mb-8">
-            <div class="flex justify-between items-center">
+<div class="min-h-screen bg-gray-50 font-['Inter','DM_Sans',sans-serif]">
+    <!-- Header Section -->
+    <div class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <!-- Breadcrumb -->
+            <nav class="flex mb-6" aria-label="Breadcrumb">
+                <ol class="flex items-center space-x-4">
+                    <li>
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L9 5.414V17a1 1 0 102 0V5.414l5.293 5.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            <a href="{{ route('home') }}" class="ml-2 text-sm font-medium text-gray-500 hover:text-gray-700">Beranda</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <a href="{{ route('admin.dashboard') }}" class="ml-2 text-sm font-medium text-gray-500 hover:text-gray-700">Dashboard</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <svg class="h-5 w-5 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="ml-2 text-sm font-medium text-gray-900">Kelola Perusahaan</span>
+                        </div>
+                    </li>
+                </ol>
+            </nav>
+
+            <!-- Page Title -->
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
                 <div>
                     <h1 class="text-3xl font-bold text-gray-900">Kelola Perusahaan</h1>
-                    <p class="mt-2 text-gray-600">Manajemen perusahaan UMKM</p>
+                    <p class="mt-1 text-sm text-gray-600">Manajemen perusahaan UMKM terdaftar di platform</p>
+                </div>
+                <div class="mt-4 lg:mt-0 flex flex-col sm:flex-row gap-3">
+                    <div class="inline-flex items-center px-4 py-2 bg-green-50 border border-green-200 rounded-lg">
+                        <svg class="w-5 h-5 mr-2 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-6a1 1 0 00-1-1H9a1 1 0 00-1 1v6a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-sm font-semibold text-green-800">Total: {{ $companies->total() }} Perusahaan</span>
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div class="bg-white rounded-lg shadow">
-            <!-- Filters -->
-            <div class="px-6 py-4 border-b border-gray-200">
-                <form method="GET" class="flex flex-wrap gap-4">
-                    <div class="flex-1 min-w-64">
-                        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama perusahaan atau pemilik..." 
-                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Search and Filter Card -->
+        <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden mb-8">
+            <div class="bg-gradient-to-r from-green-600 to-green-700 px-6 py-4">
+                <div class="flex items-center">
+                    <div class="p-2 bg-white/20 rounded-lg mr-3">
+                        <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
                     </div>
-                    <button type="submit" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-md text-sm font-medium">
+                    <h2 class="text-lg font-semibold text-white">Pencarian Perusahaan</h2>
+                </div>
+            </div>
+            <div class="p-6">
+                <form method="GET" class="flex flex-wrap gap-4">
+                    <div class="flex-1 min-w-80">
+                        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama perusahaan atau pemilik..." 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-colors">
+                    </div>
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg text-sm font-semibold inline-flex items-center transition-colors shadow-md hover:shadow-lg">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
                         Cari
                     </button>
-                    <a href="{{ route('admin.companies.index') }}" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded-md text-sm font-medium">
+                    <a href="{{ route('admin.companies.index') }}" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-6 py-3 rounded-lg text-sm font-semibold inline-flex items-center transition-colors border border-gray-300 hover:border-gray-400">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
                         Reset
                     </a>
                 </form>
             </div>
+        </div>
 
-            <!-- Companies Table -->
-            <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Perusahaan</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pemilik</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Lokasi</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Terdaftar</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @forelse($companies as $company)
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="flex items-center">
-                                        @if($company->logo)
-                                            <img class="h-10 w-10 rounded-full object-cover" src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}">
-                                        @else
-                                            <div class="h-10 w-10 rounded-full bg-gray-300 flex items-center justify-center">
-                                                <span class="text-gray-600 font-medium text-sm">{{ substr($company->name, 0, 1) }}</span>
+        <!-- Companies List Card -->
+        <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-green-600 to-green-700 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="p-2 bg-white/20 rounded-lg mr-3">
+                            <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-lg font-semibold text-white">Daftar Perusahaan UMKM</h2>
+                    </div>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/20 text-white">
+                        {{ $companies->count() }} dari {{ $companies->total() }} perusahaan
+                    </span>
+                </div>
+            </div>
+
+            <!-- Companies Grid -->
+            <div class="p-6">
+                @forelse($companies as $company)
+                    <div class="bg-white border border-gray-200 rounded-lg p-6 mb-4 hover:shadow-md transition-all duration-200 hover:border-green-300">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center flex-1">
+                                <!-- Company Logo -->
+                                <div class="flex-shrink-0">
+                                    @if($company->logo)
+                                        <img class="h-16 w-16 rounded-full object-cover border-2 border-green-200" src="{{ asset('storage/' . $company->logo) }}" alt="{{ $company->name }}">
+                                    @else
+                                        <div class="h-16 w-16 rounded-full bg-green-100 flex items-center justify-center border-2 border-green-200">
+                                            <span class="text-green-700 font-bold text-xl">{{ substr($company->name, 0, 1) }}</span>
+                                        </div>
+                                    @endif
+                                </div>
+                                
+                                <!-- Company Info -->
+                                <div class="ml-6 flex-1">
+                                    <div class="flex items-start justify-between">
+                                        <div class="flex-1">
+                                            <h3 class="text-lg font-bold text-gray-900 mb-1">{{ $company->name }}</h3>
+                                            <p class="text-sm text-gray-600 mb-2">{{ Str::limit($company->description, 100) ?: 'Tidak ada deskripsi' }}</p>
+                                            
+                                            <!-- Company Details Grid -->
+                                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                                                <!-- Owner Info -->
+                                                <div class="flex items-center">
+                                                    <div class="p-2 bg-blue-100 rounded-lg mr-3">
+                                                        <svg class="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500 uppercase tracking-wide">Pemilik</p>
+                                                        <p class="text-sm font-semibold text-gray-900">{{ $company->user->name }}</p>
+                                                        <p class="text-xs text-gray-500">{{ $company->user->email }}</p>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Location Info -->
+                                                <div class="flex items-center">
+                                                    <div class="p-2 bg-yellow-100 rounded-lg mr-3">
+                                                        <svg class="h-4 w-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500 uppercase tracking-wide">Lokasi</p>
+                                                        <p class="text-sm font-semibold text-gray-900">{{ $company->address ?: 'Tidak ada alamat' }}</p>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Registration Date -->
+                                                <div class="flex items-center">
+                                                    <div class="p-2 bg-purple-100 rounded-lg mr-3">
+                                                        <svg class="h-4 w-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div>
+                                                        <p class="text-xs text-gray-500 uppercase tracking-wide">Terdaftar</p>
+                                                        <p class="text-sm font-semibold text-gray-900">{{ $company->created_at->format('d M Y') }}</p>
+                                                        <p class="text-xs text-gray-500">{{ $company->created_at->diffForHumans() }}</p>
+                                                    </div>
+                                                </div>
                                             </div>
-                                        @endif
-                                        <div class="ml-4">
-                                            <div class="text-sm font-medium text-gray-900">{{ $company->name }}</div>
-                                            <div class="text-sm text-gray-500">{{ Str::limit($company->description, 50) }}</div>
                                         </div>
                                     </div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap">
-                                    <div class="text-sm text-gray-900">{{ $company->user->name }}</div>
-                                    <div class="text-sm text-gray-500">{{ $company->user->email }}</div>
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    {{ $company->address ?: '-' }}
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                    {{ $company->created_at->format('d M Y') }}
-                                </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
-                                    <a href="{{ route('admin.companies.show', $company) }}" class="text-blue-600 hover:text-blue-900">Lihat</a>
-                                    <form action="{{ route('admin.companies.destroy', $company) }}" method="POST" class="inline" 
-                                          onsubmit="return confirm('Yakin ingin menghapus perusahaan ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:text-red-900">Hapus</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="px-6 py-4 text-center text-gray-500">
-                                    Tidak ada data perusahaan
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="flex flex-col space-y-2 ml-6">
+                                <a href="{{ route('admin.companies.show', $company) }}" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg transition-colors shadow-md hover:shadow-lg">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                    Lihat Detail
+                                </a>
+                                <form id="delete-form-{{ $company->id }}" action="{{ route('admin.companies.destroy', $company) }}" method="POST" class="inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="button" onclick="openDeleteModal({{ $company->id }}, '{{ $company->name }}')" class="w-full inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold rounded-lg transition-colors shadow-md hover:shadow-lg">
+                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                        </svg>
+                                        Hapus
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="text-center py-12">
+                        <svg class="mx-auto h-16 w-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 48 48">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                        <h3 class="mt-4 text-lg font-medium text-gray-900">Tidak ada perusahaan ditemukan</h3>
+                        <p class="mt-2 text-sm text-gray-500">Belum ada perusahaan UMKM yang terdaftar di platform atau tidak cocok dengan pencarian Anda.</p>
+                    </div>
+                @endforelse
             </div>
 
             <!-- Pagination -->
             @if($companies->hasPages())
-                <div class="px-6 py-4 border-t border-gray-200">
+                <div class="px-6 py-4 border-t border-gray-200 bg-gray-50">
                     {{ $companies->links() }}
                 </div>
             @endif
         </div>
     </div>
 </div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal-overlay" onclick="handleOverlayClick(event, 'deleteModal')"
+    class="fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+    
+    <!-- Modal Container -->
+    <div class="flex items-center justify-center min-h-screen p-4">
+        <div id="deleteModal-drawer"
+            class="bg-white rounded-2xl shadow-2xl transform scale-95 opacity-0 transition-all duration-300 ease-out w-full max-w-md"
+            onclick="event.stopPropagation()">
+
+            <!-- Header -->
+            <div class="px-6 py-4 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 mr-3">
+                            <svg class="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-900" id="deleteModal-title">Konfirmasi Hapus Perusahaan</h2>
+                            <p class="text-sm text-gray-600 mt-1" id="deleteModal-description">Tindakan ini tidak dapat dibatalkan</p>
+                        </div>
+                    </div>
+                    <button onclick="closeDrawer('deleteModal')"
+                        class="p-2 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div id="deleteModal-content" class="p-6">
+                <div class="flex items-start mb-6">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-red-100">
+                            <svg class="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="ml-4 flex-1">
+                        <p class="text-base text-gray-900 font-semibold mb-2">
+                            Anda akan menghapus perusahaan:
+                        </p>
+                        <p class="text-lg font-bold text-red-600 mb-3" id="companyName"></p>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Apakah Anda yakin ingin menghapus perusahaan ini? Tindakan ini akan menghapus semua data terkait termasuk lowongan pekerjaan dan tidak dapat dibatalkan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col-reverse sm:flex-row gap-3">
+                    <button type="button" onclick="closeDrawer('deleteModal')" 
+                        class="w-full inline-flex justify-center items-center rounded-lg border border-gray-300 shadow-sm px-6 py-3 bg-white text-base font-semibold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all duration-200">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                        Batal
+                    </button>
+                    <button type="button" onclick="confirmDelete()" 
+                        class="w-full inline-flex justify-center items-center rounded-lg border border-transparent shadow-sm px-6 py-3 bg-red-600 text-base font-semibold text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-all duration-200 hover:shadow-lg">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                        Ya, Hapus
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentCompanyId = null;
+    
+    function openDeleteModal(companyId, companyName) {
+        currentCompanyId = companyId;
+        document.getElementById('companyName').textContent = companyName;
+        openDrawer('deleteModal');
+    }
+
+    function openDrawer(drawerId, options = {}) {
+        const overlay = document.getElementById(drawerId + '-overlay');
+        const drawer = document.getElementById(drawerId + '-drawer');
+        const title = document.getElementById(drawerId + '-title');
+        const description = document.getElementById(drawerId + '-description');
+        const content = document.getElementById(drawerId + '-content');
+
+        if (!overlay || !drawer) {
+            console.error('Modal elements not found');
+            return;
+        }
+
+        if (options.title && title) {
+            title.textContent = options.title;
+        }
+
+        if (options.description && description) {
+            description.textContent = options.description;
+        }
+
+        if (options.content && content) {
+            content.querySelector('.p-6').innerHTML = options.content;
+        }
+
+        overlay.classList.remove('opacity-0', 'pointer-events-none');
+        overlay.classList.add('opacity-100');
+
+        setTimeout(() => {
+            drawer.classList.remove('scale-95', 'opacity-0');
+            drawer.classList.add('scale-100', 'opacity-100');
+        }, 10);
+
+        document.body.classList.add('overflow-hidden');
+    }
+
+    function closeDrawer(drawerId) {
+        const overlay = document.getElementById(drawerId + '-overlay');
+        const drawer = document.getElementById(drawerId + '-drawer');
+
+        if (!overlay || !drawer) return;
+
+        drawer.classList.remove('scale-100', 'opacity-100');
+        drawer.classList.add('scale-95', 'opacity-0');
+
+        setTimeout(() => {
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            overlay.classList.remove('opacity-100');
+        }, 300);
+
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    function handleOverlayClick(e, drawerId) {
+        const drawer = document.getElementById(drawerId + '-drawer');
+        if (!drawer.contains(e.target)) {
+            closeDrawer(drawerId);
+        }
+    }
+
+    function confirmDelete() {
+        if (currentCompanyId) {
+            document.getElementById('delete-form-' + currentCompanyId).submit();
+        }
+    }
+
+    // Close modal on ESC key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeDrawer('deleteModal');
+        }
+    });
+
+    // Make functions globally accessible
+    window.openDrawer = openDrawer;
+    window.closeDrawer = closeDrawer;
+</script>
+
 @endsection

@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class JobController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $company = auth()->user()->company;
         
@@ -17,7 +17,19 @@ class JobController extends Controller
                 ->with('error', 'Silakan buat profil perusahaan terlebih dahulu.');
         }
 
-        $jobs = $company->jobs()->with('applications')->orderBy('created_at', 'desc')->paginate(10);
+        $query = $company->jobs()->with('applications');
+
+        // Search by job title
+        if ($request->filled('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        // Filter by status
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $jobs = $query->orderBy('created_at', 'desc')->paginate(10);
 
         return view('umkm.jobs.index', compact('jobs', 'company'));
     }

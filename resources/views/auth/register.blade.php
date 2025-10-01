@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Daftar Akun Baru')
 
@@ -15,14 +15,12 @@
     <div class="relative min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-lg w-full">
             <!-- Register Card -->
-            <div class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/20 p-8 sm:p-10">
+            <div class="bg-white/95 backdrop-blur-sm rounded-3xl shadow-[0_35px_100px_rgba(15,23,42,0.35)] border border-white/30 p-8 sm:p-10">
                 <!-- Header Section -->
                 <div class="text-center mb-8">
                     <!-- Logo/Icon -->
-                    <div class="mx-auto w-20 h-20 bg-[#2563eb] rounded-2xl flex items-center justify-center mb-6 shadow-md">
-                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"/>
-                        </svg>
+                    <div class="mx-auto w-20 h-20 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-lg border border-blue-100">
+                        <img src="{{ asset('images/logo-loker.png') }}" alt="Logo Loker" class="w-14 h-14 object-contain">
                     </div>
                     
                     <!-- Title -->
@@ -79,97 +77,88 @@
                         </div>
 
                         <!-- Role Selection -->
-                        <div class="space-y-3">
+                        <div class="space-y-4">
                             <label class="block text-sm font-semibold text-gray-700">
                                 Daftar Sebagai <span class="text-red-500">*</span>
                             </label>
-                            <div class="grid grid-cols-1 gap-3">
-                                <div class="relative">
-                                    <input id="role_jobseeker" name="role" type="radio" value="jobseeker" 
-                                           class="sr-only" 
-                                           {{ old('role', request('role')) == 'jobseeker' ? 'checked' : '' }}>
-                                    <label for="role_jobseeker" class="role-option relative flex items-center p-6 bg-gradient-to-r from-white to-slate-50 border-2 border-slate-200 rounded-2xl cursor-pointer hover:border-gov-blue hover:shadow-xl hover:from-blue-50 hover:to-white transition-all duration-300 group overflow-hidden">
-                                        <!-- Professional gradient overlay for selected state -->
-                                        <div class="selected-bg absolute inset-0 bg-gradient-to-r from-gov-blue/12 via-blue-600/8 to-gov-blue/12 rounded-2xl opacity-0 transition-all duration-300"></div>
-                                        
-                                        <!-- Premium animated background pattern -->
-                                        <div class="absolute inset-0 bg-gradient-to-br from-transparent via-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                                        
-                                        <!-- Professional icon container -->
-                                        <div class="role-icon relative flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl mr-5 transition-all duration-300 group-hover:from-blue-100 group-hover:to-blue-200 group-hover:scale-105 shadow-lg group-hover:shadow-xl">
-                                            <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-2xl"></div>
-                                            <svg class="w-8 h-8 text-blue-600 transition-all duration-300 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                                            </svg>
-                                        </div>
-                                        
-                                        <!-- Professional text content -->
-                                        <div class="relative flex-1 z-10">
-                                            <h3 class="role-title font-bold text-gray-900 text-xl mb-1 transition-colors duration-300">Pencari Kerja</h3>
-                                            <p class="role-desc text-sm text-gray-600 transition-colors duration-300 leading-relaxed">Saya ingin mencari pekerjaan dan bergabung dengan perusahaan</p>
-                                            <div class="mt-2 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                                <div class="w-1.5 h-1.5 bg-gov-blue rounded-full"></div>
-                                                <span class="text-xs text-gov-blue font-medium">Akses ke lowongan pekerjaan</span>
+
+                            <input type="hidden" name="role" id="role-input" value="{{ old('role', request('role', 'jobseeker')) }}">
+
+                            <div class="relative" id="role-dropdown">
+                                <button type="button" id="role-dropdown-button" class="relative w-full rounded-3xl border border-white/40 bg-gradient-to-br from-white/96 via-white/92 to-white/88 px-7 py-6 backdrop-blur-xl shadow-[0_25px_60px_rgba(15,23,42,0.12)] transition-all duration-300 hover:shadow-[0_35px_80px_rgba(15,23,42,0.18)] focus:outline-none focus:ring-4 focus:ring-gov-blue/25">
+                                    <div id="role-button-glow" class="absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 pointer-events-none bg-gradient-to-r from-gov-blue/25 via-blue-400/15 to-emerald-300/20"></div>
+                                    <div class="relative flex items-center justify-between gap-6">
+                                        <div class="flex items-start gap-5">
+                                            <div id="role-button-icon" class="shrink-0"></div>
+                                            <div class="space-y-2">
+                                                <span id="role-button-badge" class="inline-flex items-center px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] rounded-full"></span>
+                                                <h3 id="role-button-title" class="text-2xl font-black text-slate-900 leading-tight"></h3>
+                                                <p id="role-button-desc" class="text-sm text-slate-600 leading-relaxed"></p>
                                             </div>
                                         </div>
-                                        
-                                        <!-- Premium selected indicator -->
-                                        <div class="selected-indicator relative ml-4 opacity-0 transform scale-0 transition-all duration-300">
-                                            <div class="w-10 h-10 bg-gradient-to-br from-gov-blue to-blue-700 rounded-2xl flex items-center justify-center shadow-2xl border-2 border-white/50">
-                                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
-                                                </svg>
+                                        <div class="flex items-center gap-3">
+                                            <span id="role-button-meta" class="hidden sm:inline-flex items-center px-3 py-1 text-[11px] font-semibold uppercase tracking-wider rounded-full bg-slate-100 text-slate-600">Dipilih</span>
+                                            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white shadow-inner">
+                                                <svg id="role-dropdown-arrow" class="w-5 h-5 text-slate-600 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </button>
+
+                                <div id="role-dropdown-panel" class="hidden absolute inset-x-0 z-20 mt-3 rounded-3xl border border-white/40 bg-white/96 backdrop-blur-xl shadow-[0_35px_80px_rgba(15,23,42,0.22)] overflow-hidden">
+                                    <div class="flex flex-col divide-y divide-slate-100/60">
+                                        <button type="button" class="role-dropdown-item relative text-left px-7 py-6 transition-all duration-200" data-role="jobseeker">
+                                            <div class="role-dropdown-highlight absolute inset-0 rounded-3xl border border-transparent bg-gradient-to-br from-blue-500/10 via-blue-300/5 to-blue-100/10 opacity-0 transition-opacity duration-200"></div>
+                                            <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+                                                <div class="flex items-start gap-4">
+                                                    <div class="role-dropdown-icon w-14 h-14 rounded-3xl bg-blue-50 flex items-center justify-center text-blue-600 shadow-inner">
+                                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                                    </div>
+                                                    <div class="space-y-2">
+                                                        <span class="role-dropdown-badge inline-flex items-center px-3 py-1 text-[11px] font-semibold uppercase tracking-wider rounded-full bg-blue-100 text-blue-700">Talenta Profesional</span>
+                                                        <h4 class="text-lg font-semibold text-slate-900">Pencari Kerja</h4>
+                                                        <p class="text-sm text-slate-600">Temukan peluang karir eksklusif dan kelola lamaran secara profesional.</p>
+                                                    </div>
+                                                </div>
+                                                <div class="role-dropdown-check inline-flex h-9 w-9 items-center justify-center rounded-full border border-gov-blue/30 bg-gov-blue/10 text-gov-blue opacity-0 transform translate-y-2 transition-all duration-200">
+                                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                                                </div>
                                             </div>
-                                        </div>
-                                        
-                                        <!-- Professional border glow effect -->
-                                        <div class="selected-glow absolute inset-0 rounded-2xl border-2 border-transparent opacity-0 transition-all duration-300"></div>
-                                    </label>
-                                </div>
-                                
-                                <div class="relative">
-                                    <input id="role_umkm" name="role" type="radio" value="umkm" 
-                                           class="sr-only"
-                                           {{ old('role', request('role')) == 'umkm' ? 'checked' : '' }}>
-                                    <label for="role_umkm" class="role-option relative flex items-center p-6 bg-gradient-to-r from-white to-slate-50 border-2 border-slate-200 rounded-2xl cursor-pointer hover:border-gov-blue hover:shadow-xl hover:from-blue-50 hover:to-white transition-all duration-300 group overflow-hidden">
-                                        <!-- Professional gradient overlay for selected state -->
-                                        <div class="selected-bg absolute inset-0 bg-gradient-to-r from-gov-blue/12 via-blue-600/8 to-gov-blue/12 rounded-2xl opacity-0 transition-all duration-300"></div>
-                                        
-                                        <!-- Premium animated background pattern -->
-                                        <div class="absolute inset-0 bg-gradient-to-br from-transparent via-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                                        
-                                        <!-- Professional icon container -->
-                                        <div class="role-icon relative flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl mr-5 transition-all duration-300 group-hover:from-emerald-100 group-hover:to-emerald-200 group-hover:scale-105 shadow-lg group-hover:shadow-xl">
-                                            <div class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-2xl"></div>
-                                            <svg class="w-8 h-8 text-emerald-600 transition-all duration-300 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                                            </svg>
-                                        </div>
-                                        
-                                        <!-- Professional text content -->
-                                        <div class="relative flex-1 z-10">
-                                            <h3 class="role-title font-bold text-gray-900 text-xl mb-1 transition-colors duration-300">UMKM</h3>
-                                            <p class="role-desc text-sm text-gray-600 transition-colors duration-300 leading-relaxed">Saya ingin merekrut karyawan dan mengelola lowongan</p>
-                                            <div class="mt-2 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                                <div class="w-1.5 h-1.5 bg-emerald-600 rounded-full"></div>
-                                                <span class="text-xs text-emerald-600 font-medium">Kelola lowongan & aplikasi</span>
+                                        </button>
+
+                                        <button type="button" class="role-dropdown-item relative text-left px-7 py-6 transition-all duration-200" data-role="umkm">
+                                            <div class="role-dropdown-highlight absolute inset-0 rounded-3xl border border-transparent bg-gradient-to-br from-emerald-500/10 via-emerald-300/5 to-emerald-100/10 opacity-0 transition-opacity duration-200"></div>
+                                            <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+                                                <div class="flex items-start gap-4">
+                                                    <div class="role-dropdown-icon w-14 h-14 rounded-3xl bg-emerald-50 flex items-center justify-center text-emerald-600 shadow-inner">
+                                                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                                                    </div>
+                                                    <div class="space-y-2">
+                                                        <span class="role-dropdown-badge inline-flex items-center px-3 py-1 text-[11px] font-semibold uppercase tracking-wider rounded-full bg-emerald-50 text-emerald-600">Partner UMKM</span>
+                                                        <h4 class="text-lg font-semibold text-slate-900">UMKM</h4>
+                                                        <p class="text-sm text-slate-600">Kelola lowongan dan proses rekrutmen dengan panel terintegrasi.</p>
+                                                    </div>
+                                                </div>
+                                                <div class="role-dropdown-check inline-flex h-9 w-9 items-center justify-center rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 opacity-0 transform translate-y-2 transition-all duration-200">
+                                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                                                </div>
                                             </div>
-                                        </div>
-                                        
-                                        <!-- Premium selected indicator -->
-                                        <div class="selected-indicator relative ml-4 opacity-0 transform scale-0 transition-all duration-300">
-                                            <div class="w-10 h-10 bg-gradient-to-br from-gov-blue to-blue-700 rounded-2xl flex items-center justify-center shadow-2xl border-2 border-white/50">
-                                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
-                                                </svg>
-                                            </div>
-                                        </div>
-                                        
-                                        <!-- Professional border glow effect -->
-                                        <div class="selected-glow absolute inset-0 rounded-2xl border-2 border-transparent opacity-0 transition-all duration-300"></div>
-                                    </label>
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
+
+                            <div id="role-detail-card" class="rounded-3xl border border-white/40 bg-white/85 backdrop-blur-xl px-6 py-6 shadow-inner">
+                                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                                    <div>
+                                        <h3 id="role-detail-title" class="text-2xl font-black text-gray-900">Pencari Kerja</h3>
+                                        <p id="role-detail-desc" class="mt-2 text-sm text-gray-600">Akseskan profil profesional Anda ke ekosistem UMKM nasional dan temukan peluang karir yang terkurasi.</p>
+                                    </div>
+                                    <div id="role-detail-badge" class="inline-flex items-center px-3 py-1 text-xs font-semibold uppercase tracking-wide rounded-full bg-blue-100 text-blue-700">Talenta Profesional</div>
+                                </div>
+                                <div id="role-detail-features" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                            </div>
+
                             @error('role')
                                 <p class="text-sm text-red-600 font-medium">{{ $message }}</p>
                             @enderror
@@ -241,123 +230,146 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Professional Role selection functionality
-    const roleInputs = document.querySelectorAll('input[name="role"]');
-    const roleOptions = document.querySelectorAll('.role-option');
-    
-    function updateRoleSelection() {
-        roleOptions.forEach((option, index) => {
-            const input = roleInputs[index];
-            const selectedBg = option.querySelector('.selected-bg');
-            const icon = option.querySelector('.role-icon');
-            const iconSvg = icon.querySelector('svg');
-            const indicator = option.querySelector('.selected-indicator');
-            const selectedGlow = option.querySelector('.selected-glow');
-            const roleTitle = option.querySelector('.role-title');
-            const roleDesc = option.querySelector('.role-desc');
-            
-            if (input.checked) {
-                // SELECTED STATE - Premium Professional Experience
-                option.classList.remove('border-slate-200', 'hover:border-gov-blue');
-                option.classList.add('border-gov-blue', 'shadow-2xl', 'ring-4', 'ring-gov-blue/20', 'bg-gradient-to-r', 'from-gov-blue/5', 'to-blue-50/80');
-                
-                // Premium background gradient
-                selectedBg.classList.remove('opacity-0');
-                selectedBg.classList.add('opacity-100');
-                
-                // Professional icon transformation
-                const isUmkm = input.value === 'umkm';
-                if (isUmkm) {
-                    icon.classList.remove('bg-gradient-to-br', 'from-emerald-50', 'to-emerald-100');
-                    icon.classList.add('bg-gradient-to-br', 'from-gov-blue', 'to-blue-700', 'shadow-2xl', 'scale-110', 'border-2', 'border-white/50');
-                    iconSvg.classList.remove('text-emerald-600');
-                    iconSvg.classList.add('text-white');
-                } else {
-                    icon.classList.remove('bg-gradient-to-br', 'from-blue-50', 'to-blue-100');
-                    icon.classList.add('bg-gradient-to-br', 'from-gov-blue', 'to-blue-700', 'shadow-2xl', 'scale-110', 'border-2', 'border-white/50');
-                    iconSvg.classList.remove('text-blue-600');
-                    iconSvg.classList.add('text-white');
-                }
-                
-                // Professional text styling
-                roleTitle.classList.add('text-gov-blue', 'text-2xl');
-                roleDesc.classList.remove('text-gray-600');
-                roleDesc.classList.add('text-gov-blue/80', 'font-medium');
-                
-                // Premium selected indicator
-                indicator.classList.remove('opacity-0', 'scale-0');
-                indicator.classList.add('opacity-100', 'scale-100');
-                
-                // Professional glow effect
-                selectedGlow.classList.remove('opacity-0', 'border-transparent');
-                selectedGlow.classList.add('opacity-100', 'border-gov-blue/50', 'shadow-2xl', 'shadow-gov-blue/30');
-                
-            } else {
-                // UNSELECTED STATE - Clean Professional
-                option.classList.remove('border-gov-blue', 'shadow-2xl', 'ring-4', 'ring-gov-blue/20', 'bg-gradient-to-r', 'from-gov-blue/5', 'to-blue-50/80');
-                option.classList.add('border-slate-200', 'hover:border-gov-blue');
-                
-                // Reset background
-                selectedBg.classList.remove('opacity-100');
-                selectedBg.classList.add('opacity-0');
-                
-                // Reset icon styling
-                const isUmkm = input.value === 'umkm';
-                if (isUmkm) {
-                    icon.classList.remove('bg-gradient-to-br', 'from-gov-blue', 'to-blue-700', 'shadow-2xl', 'scale-110', 'border-2', 'border-white/50');
-                    icon.classList.add('bg-gradient-to-br', 'from-emerald-50', 'to-emerald-100');
-                    iconSvg.classList.remove('text-white');
-                    iconSvg.classList.add('text-emerald-600');
-                } else {
-                    icon.classList.remove('bg-gradient-to-br', 'from-gov-blue', 'to-blue-700', 'shadow-2xl', 'scale-110', 'border-2', 'border-white/50');
-                    icon.classList.add('bg-gradient-to-br', 'from-blue-50', 'to-blue-100');
-                    iconSvg.classList.remove('text-white');
-                    iconSvg.classList.add('text-blue-600');
-                }
-                
-                // Reset text styling
-                roleTitle.classList.remove('text-gov-blue', 'text-2xl');
-                roleDesc.classList.remove('text-gov-blue/80', 'font-medium');
-                roleDesc.classList.add('text-gray-600');
-                
-                // Hide indicator
-                indicator.classList.remove('opacity-100', 'scale-100');
-                indicator.classList.add('opacity-0', 'scale-0');
-                
-                // Remove glow
-                selectedGlow.classList.remove('opacity-100', 'border-gov-blue/50', 'shadow-2xl', 'shadow-gov-blue/30');
-                selectedGlow.classList.add('opacity-0', 'border-transparent');
-            }
-        });
+    const roleInput = document.getElementById('role-input');
+    const dropdownButton = document.getElementById('role-dropdown-button');
+    const dropdownWrapper = document.getElementById('role-dropdown');
+    const dropdownPanel = document.getElementById('role-dropdown-panel');
+    const dropdownArrow = document.getElementById('role-dropdown-arrow');
+    const dropdownItems = Array.from(document.querySelectorAll('.role-dropdown-item'));
+
+    const buttonIcon = document.getElementById('role-button-icon');
+    const buttonBadge = document.getElementById('role-button-badge');
+    const buttonTitle = document.getElementById('role-button-title');
+    const buttonDesc = document.getElementById('role-button-desc');
+    const buttonGlow = document.getElementById('role-button-glow');
+    const buttonMeta = document.getElementById('role-button-meta');
+
+    const detailTitle = document.getElementById('role-detail-title');
+    const detailDesc = document.getElementById('role-detail-desc');
+    const detailBadge = document.getElementById('role-detail-badge');
+    const detailFeatures = document.getElementById('role-detail-features');
+
+    const roleConfig = {
+        jobseeker: {
+            icon: { text: '🔍', classes: ['bg-blue-500/10', 'text-blue-600', 'border', 'border-blue-300/40'] },
+            badge: { text: 'Talenta Profesional', classes: ['bg-blue-100', 'text-blue-700'] },
+            title: 'Pencari Kerja',
+            buttonDesc: 'Akseskan profil profesional Anda ke ekosistem UMKM nasional.',
+            detailDesc: 'Akseskan profil profesional Anda ke ekosistem UMKM nasional dan temukan peluang karir yang terkurasi.',
+            detailBadgeClasses: ['bg-blue-100', 'text-blue-700'],
+            features: [
+                { text: 'Notifikasi peluang real-time', classes: ['bg-blue-50', 'text-blue-600'] },
+                { text: 'Dashboard lamaran terpadu', classes: ['bg-blue-50', 'text-blue-600'] }
+            ]
+        },
+        umkm: {
+            icon: { text: '🏢', classes: ['bg-emerald-500/10', 'text-emerald-600', 'border', 'border-emerald-300/40'] },
+            badge: { text: 'Partner UMKM', classes: ['bg-emerald-50', 'text-emerald-600'] },
+            title: 'UMKM',
+            buttonDesc: 'Kelola lowongan dan proses rekrutmen dengan panel terintegrasi.',
+            detailDesc: 'Kelola lowongan, proses seleksi, dan perkembangan talenta melalui panel rekrutmen yang terintegrasi.',
+            detailBadgeClasses: ['bg-emerald-50', 'text-emerald-600'],
+            features: [
+                { text: 'Sistem pelacakan pelamar', classes: ['bg-emerald-50', 'text-emerald-700'] },
+                { text: 'Analitik kebutuhan tenaga kerja', classes: ['bg-emerald-50', 'text-emerald-700'] }
+            ]
+        }
+    };
+
+    function closeDropdown() {
+        dropdownPanel.classList.add('hidden');
+        dropdownArrow.classList.remove('rotate-180');
+        buttonGlow.classList.remove('opacity-100');
+        dropdownWrapper.classList.remove('ring-4', 'ring-gov-blue/25');
     }
-    
-    // Initialize on page load
-    updateRoleSelection();
-    
-    // Add change event listeners
-    roleInputs.forEach(input => {
-        input.addEventListener('change', updateRoleSelection);
-    });
-    
-    // Add click event listeners to labels for better UX
-    roleOptions.forEach((option, index) => {
-        option.addEventListener('click', function(e) {
-            e.preventDefault();
-            roleInputs[index].checked = true;
-            updateRoleSelection();
+
+    function openDropdown() {
+        dropdownPanel.classList.remove('hidden');
+        dropdownArrow.classList.add('rotate-180');
+        buttonGlow.classList.add('opacity-100');
+        dropdownWrapper.classList.add('ring-4', 'ring-gov-blue/25');
+    }
+
+    function renderRole(role) {
+        const config = roleConfig[role] || roleConfig.jobseeker;
+
+        buttonIcon.className = 'w-16 h-16 rounded-[22px] flex items-center justify-center text-3xl shadow-[inset_0_6px_18px_rgba(148,163,184,0.18)] backdrop-blur-sm ' + config.icon.classes.join(' ');
+        buttonIcon.textContent = config.icon.text;
+
+        buttonBadge.className = 'inline-flex items-center px-3 py-1 text-xs font-semibold uppercase tracking-wide rounded-full ' + config.badge.classes.join(' ');
+        buttonBadge.textContent = config.badge.text;
+
+        buttonTitle.textContent = config.title;
+        buttonDesc.textContent = config.buttonDesc;
+
+        detailTitle.textContent = config.title;
+        detailDesc.textContent = config.detailDesc;
+        detailBadge.className = 'inline-flex items-center px-3 py-1 text-xs font-semibold uppercase tracking-wide rounded-full ' + config.detailBadgeClasses.join(' ');
+        detailBadge.textContent = config.badge.text;
+
+        detailFeatures.innerHTML = '';
+        config.features.forEach(feature => {
+            const item = document.createElement('div');
+            item.className = 'flex items-center gap-2 px-4 py-3 rounded-2xl text-xs font-medium shadow-[0_10px_25px_rgba(15,23,42,0.08)] border border-white/50 backdrop-blur-sm ' + feature.classes.join(' ');
+            item.innerHTML = `<span class="flex h-6 w-6 items-center justify-center rounded-full bg-white/70 text-current">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </span>${feature.text}`;
+            detailFeatures.appendChild(item);
         });
-    });
-    
-    // Add keyboard support
-    roleInputs.forEach((input, index) => {
-        input.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                input.checked = true;
-                updateRoleSelection();
+
+        dropdownItems.forEach(item => {
+            const highlight = item.querySelector('.role-dropdown-highlight');
+            const checkIcon = item.querySelector('.role-dropdown-check');
+            const iconWrap = item.querySelector('.role-dropdown-icon');
+            const badge = item.querySelector('.role-dropdown-badge');
+
+            if (item.dataset.role === role) {
+                checkIcon.classList.remove('opacity-0', 'translate-y-2');
+                checkIcon.classList.add('opacity-100', 'translate-y-0');
+                if (highlight) {
+                    highlight.classList.add('opacity-100');
+                    highlight.classList.remove('opacity-0');
+                }
+                iconWrap.classList.add('shadow-[0_10px_25px_rgba(37,99,235,0.18)]');
+                badge.classList.add('ring-2', 'ring-white', 'shadow');
+            } else {
+                checkIcon.classList.add('opacity-0', 'translate-y-2');
+                checkIcon.classList.remove('opacity-100', 'translate-y-0');
+                if (highlight) {
+                    highlight.classList.remove('opacity-100');
+                    highlight.classList.add('opacity-0');
+                }
+                iconWrap.classList.remove('shadow-[0_10px_25px_rgba(37,99,235,0.18)]');
+                badge.classList.remove('ring-2', 'ring-white', 'shadow');
             }
         });
+
+        roleInput.value = role;
+    }
+
+    dropdownButton.addEventListener('click', function() {
+        const isHidden = dropdownPanel.classList.contains('hidden');
+        if (isHidden) {
+            openDropdown();
+        } else {
+            closeDropdown();
+        }
     });
+
+    dropdownItems.forEach(item => {
+        item.addEventListener('click', function() {
+            renderRole(item.dataset.role);
+            closeDropdown();
+        });
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!dropdownButton.contains(e.target) && !dropdownPanel.contains(e.target)) {
+            closeDropdown();
+        }
+    });
+
+    renderRole(roleInput.value || 'jobseeker');
 });
 </script>
 
