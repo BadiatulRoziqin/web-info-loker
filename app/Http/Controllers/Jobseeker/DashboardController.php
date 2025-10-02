@@ -50,7 +50,7 @@ class DashboardController extends Controller
     {
         $user = auth()->user();
         
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'phone' => 'nullable|string|max:20',
@@ -58,24 +58,19 @@ class DashboardController extends Controller
             'bio' => 'nullable|string|max:1000',
             'experience' => 'nullable|string',
             'skills' => 'nullable|string',
-            'cv_file' => 'nullable|file|mimes:pdf,doc,docx|max:2048',
         ]);
 
-        $data = $request->only(['name', 'email']);
-        
-        // Handle additional profile fields (you might want to create a separate profile table)
-        $profileData = [
-            'phone' => $request->phone,
-            'address' => $request->address,
-            'bio' => $request->bio,
-            'experience' => $request->experience,
-            'skills' => $request->skills,
-        ];
+        $user->fill([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'phone' => $validated['phone'] ?? null,
+            'address' => $validated['address'] ?? null,
+            'bio' => $validated['bio'] ?? null,
+            'experience' => $validated['experience'] ?? null,
+            'skills' => $validated['skills'] ?? null,
+        ]);
 
-        // For now, we'll store these in a JSON column or separate table
-        // This is a simplified version - in production you'd want a separate profiles table
-        
-        $user->update($data);
+        $user->save();
 
         return redirect()->route('jobseeker.profile')
             ->with('success', 'Profil berhasil diperbarui!');

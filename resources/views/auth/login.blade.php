@@ -68,8 +68,19 @@
                                     </svg>
                                 </div>
                                 <input id="password" name="password" type="password" autocomplete="current-password" required 
-                                       class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gov-blue focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white @error('password') border-red-400 focus:ring-red-400 @enderror" 
+                                       class="w-full pl-12 pr-14 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gov-blue focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white @error('password') border-red-400 focus:ring-red-400 @enderror" 
                                        placeholder="Masukkan password Anda">
+                                <button type="button" class="password-toggle absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gov-blue transition-colors" data-target="password">
+                                    <svg class="w-5 h-5 password-icon-show" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                    <svg class="w-5 h-5 hidden password-icon-hide" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.956 9.956 0 012.419-4.362M9.88 9.88a3 3 0 104.24 4.24"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 00-3-3M3 3l18 18"/>
+                                    </svg>
+                                    <span class="sr-only password-toggle-label">Tampilkan password</span>
+                                </button>
                             </div>
                             @error('password')
                                 <p class="text-sm text-red-600 font-medium">{{ $message }}</p>
@@ -80,11 +91,12 @@
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
                                 <input id="remember" name="remember" type="checkbox" 
-                                       class="h-4 w-4 text-gov-blue focus:ring-gov-blue border-gray-300 rounded transition-colors duration-200">
-                                <label for="remember" class="ml-3 block text-sm text-gray-700 font-medium">
+                                       class="h-4 w-4 text-gov-blue focus:ring-gov-blue border-gray-300 rounded">
+                                <label for="remember" class="ml-2 block text-sm text-gray-600">
                                     Ingat saya
                                 </label>
                             </div>
+                            <a href="{{ route('password.request') }}" class="text-sm font-medium text-gov-blue hover:text-blue-700">Lupa password?</a>
                         </div>
                     </div>
 
@@ -108,3 +120,30 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordToggles = document.querySelectorAll('.password-toggle');
+    passwordToggles.forEach(toggle => {
+        const targetId = toggle.dataset.target;
+        const input = document.getElementById(targetId);
+        const showIcon = toggle.querySelector('.password-icon-show');
+        const hideIcon = toggle.querySelector('.password-icon-hide');
+        const label = toggle.querySelector('.password-toggle-label');
+
+        toggle.addEventListener('click', () => {
+            const isPassword = input.getAttribute('type') === 'password';
+            input.setAttribute('type', isPassword ? 'text' : 'password');
+
+            showIcon.classList.toggle('hidden', isPassword);
+            hideIcon.classList.toggle('hidden', !isPassword);
+
+            if (label) {
+                label.textContent = isPassword ? 'Sembunyikan password' : 'Tampilkan password';
+            }
+        });
+    });
+});
+</script>
+@endpush

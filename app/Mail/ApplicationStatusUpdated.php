@@ -23,8 +23,15 @@ class ApplicationStatusUpdated extends Mailable
 
     public function envelope(): Envelope
     {
-        $statusText = $this->application->status === 'accepted' ? 'Diterima' : 'Ditolak';
-        
+        $statusMap = [
+            'diterima' => 'Diterima',
+            'ditolak' => 'Ditolak',
+            'diproses' => 'Diproses',
+        ];
+
+        $statusKey = $this->application->status ?? 'diproses';
+        $statusText = $statusMap[$statusKey] ?? ucfirst($statusKey);
+
         return new Envelope(
             subject: 'Status Lamaran ' . $statusText . ' - ' . $this->application->job->title,
         );

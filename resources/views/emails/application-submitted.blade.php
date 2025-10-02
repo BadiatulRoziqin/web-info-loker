@@ -18,44 +18,47 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Lamaran Baru Diterima!</h1>
+            <h1>Lamaran Baru Telah Masuk</h1>
         </div>
-        
+
         <div class="content">
             <p>Halo <strong>{{ $application->job->company->user->name }}</strong>,</p>
-            
-            <p>Anda mendapat lamaran baru untuk lowongan kerja di perusahaan <strong>{{ $application->job->company->name }}</strong>.</p>
-            
+
+            <p>Kabar baik! Kandidat baru telah melengkapi lamaran untuk posisi <strong>{{ $application->job->title }}</strong> di <strong>{{ $application->job->company->name }}</strong>. Berikut ringkasannya untuk Anda tinjau.</p>
+
             <div class="job-info">
-                <h3>📋 Detail Lowongan</h3>
-                <p><strong>Posisi:</strong> {{ $application->job->title }}</p>
-                <p><strong>Lokasi:</strong> {{ $application->job->location }}</p>
-                <p><strong>Tipe:</strong> {{ ucfirst($application->job->type) }}</p>
-                @if($application->job->salary_min)
-                    <p><strong>Gaji:</strong> {{ App\Helpers\SalaryHelper::format($application->job->salary) }}</p>
+                <h3>📋 Informasi Lowongan</h3>
+                <p><strong>Posisi</strong> &nbsp;: {{ $application->job->title }}</p>
+                <p><strong>Lokasi</strong> &nbsp;: {{ $application->job->location }}</p>
+                <p><strong>Tipe Kerja</strong> &nbsp;: {{ ucfirst($application->job->type) }}</p>
+                @if($application->job->salary)
+                    <p><strong>Rentang Gaji</strong> &nbsp;: {{ App\Helpers\SalaryHelper::format($application->job->salary) }}</p>
                 @endif
+                <p><strong>Diterima Pada</strong> &nbsp;: {{ $application->created_at->format('d F Y, H:i') }} WIB</p>
             </div>
-            
+
             <div class="applicant-info">
-                <h3>👤 Detail Pelamar</h3>
-                <p><strong>Nama:</strong> {{ $application->user->name }}</p>
-                <p><strong>Email:</strong> {{ $application->user->email }}</p>
-                <p><strong>Tanggal Melamar:</strong> {{ $application->created_at->format('d F Y, H:i') }}</p>
+                <h3>👤 Profil Pelamar</h3>
+                <p><strong>Nama</strong> &nbsp;: {{ $application->user->name }}</p>
+                <p><strong>Email</strong> &nbsp;: {{ $application->user->email }}</p>
+                @if($application->phone)
+                    <p><strong>Telepon</strong> &nbsp;: {{ $application->phone }}</p>
+                @endif
                 @if($application->cover_letter)
-                    <p><strong>Surat Lamaran:</strong></p>
-                    <p style="font-style: italic; background: white; padding: 15px; border-radius: 4px;">
+                    <p><strong>Pesan Kandidat</strong>:</p>
+                    <blockquote style="font-style: italic; background: white; padding: 15px; border-radius: 6px; border-left: 4px solid #3B82F6; margin: 12px 0;">
                         {{ $application->cover_letter }}
-                    </p>
+                    </blockquote>
                 @endif
             </div>
-            
+
+            <p style="margin-top: 24px;">Anda dapat meninjau CV, pengalaman kerja, serta menindaklanjuti kandidat melalui dashboard UMKM.</p>
+
             <div style="text-align: center;">
-                <a href="{{ route('umkm.applications.index') }}" class="button">
-                    Lihat Semua Lamaran
-                </a>
+                <a href="{{ route('umkm.applications.index') }}" class="button">Buka Dashboard Perekrutan</a>
             </div>
-            
-            <p>Silakan login ke dashboard UMKM Anda untuk melihat detail lengkap dan mengelola lamaran ini.</p>
+
+            <p>Terima kasih telah mempercayakan proses rekrutmen Anda kepada Platform Rekrutmen UMKM. Semoga kandidat ini menjadi talenta terbaik berikutnya di tim Anda!</p>
         </div>
         
         <div class="footer">

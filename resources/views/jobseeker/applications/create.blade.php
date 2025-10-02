@@ -3,6 +3,7 @@
 @section('title', 'Lamar Pekerjaan - ' . $job->title)
 
 @section('content')
+@php($authUser = auth()->user())
 <div class="min-h-screen bg-gray-50 py-8">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Header -->
@@ -41,7 +42,7 @@
                         <label class="block text-sm font-semibold text-gray-700 mb-2">
                             Nama Lengkap <span class="text-red-500">*</span>
                         </label>
-                        <input type="text" name="full_name" value="{{ old('full_name', auth()->user()->name) }}" required 
+                        <input type="text" name="full_name" value="{{ old('full_name', $authUser->name) }}" required 
                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-blue focus:border-transparent @error('full_name') border-red-500 @enderror">
                         @error('full_name')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -52,7 +53,7 @@
                         <label class="block text-sm font-semibold text-gray-700 mb-2">
                             Nomor Telepon <span class="text-red-500">*</span>
                         </label>
-                        <input type="tel" name="phone" value="{{ old('phone') }}" required 
+                        <input type="tel" name="phone" value="{{ old('phone', $authUser->phone) }}" required 
                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-blue focus:border-transparent @error('phone') border-red-500 @enderror">
                         @error('phone')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -89,7 +90,7 @@
                             Alamat Lengkap <span class="text-red-500">*</span>
                         </label>
                         <textarea name="address" rows="3" required 
-                                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-blue focus:border-transparent @error('address') border-red-500 @enderror">{{ old('address') }}</textarea>
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-blue focus:border-transparent @error('address') border-red-500 @enderror">{{ old('address', $authUser->address) }}</textarea>
                         @error('address')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                         @enderror
@@ -202,7 +203,7 @@
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">Keahlian</label>
                         <textarea name="skills" rows="3" placeholder="Sebutkan keahlian yang Anda miliki (pisahkan dengan koma)"
-                                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-blue focus:border-transparent @error('skills') border-red-500 @enderror">{{ old('skills') }}</textarea>
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-gov-blue focus:border-transparent @error('skills') border-red-500 @enderror">{{ old('skills', $authUser->skills) }}</textarea>
                         @error('skills')
                             <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                         @enderror
@@ -243,7 +244,7 @@
                     Kembali
                 </a>
                 
-                <button type="submit" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-gov-blue to-blue-700 text-white font-bold text-lg rounded-xl hover:from-blue-700 hover:to-blue-800 transform hover:scale-[1.02] transition-all duration-200 shadow-lg hover:shadow-xl">
+                <button type="submit" class="inline-flex items-center px-8 py-4 bg-blue-900 hover:bg-blue-800 text-white font-bold text-lg rounded-xl hover:from-blue-700 hover:to-blue-800 transform hover:scale-[1.02] transition-all duration-200 shadow-lg hover:shadow-xl">
                     <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
                     </svg>

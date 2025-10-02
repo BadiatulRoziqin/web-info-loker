@@ -31,7 +31,7 @@
                         </div>
                         <div class="ml-4">
                             <h1 class="text-xl font-bold text-white">Sistem Informasi Rekrutmen UMKM</h1>
-                            <p class="text-blue-200 text-sm">Menghubungkan UMKM dengan Tenaga Kerja Berkualitas</p>
+                            <p class="text-blue-200 text-sm hidden sm:block">Menghubungkan UMKM dengan Tenaga Kerja Berkualitas</p>
                         </div>
                     </a>
                 </div>

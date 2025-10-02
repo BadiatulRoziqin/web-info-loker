@@ -16,7 +16,7 @@
             <!-- Professional Header Card -->
             <div class="bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/20 mb-8">
                 <div class="px-8 py-8 text-center">
-                    <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-gov-blue to-blue-700 rounded-2xl mb-6">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-blue-600 hover:bg-blue-700 rounded-2xl mb-6">
                         <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                         </svg>
@@ -32,7 +32,7 @@
 
             <!-- Main Form Card -->
             <div class="bg-white/90 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/30 overflow-hidden">
-                <div class="bg-gradient-to-r from-gov-blue to-blue-700 px-8 py-6">
+                <div class="bg-blue-600 hover:bg-blue-700 px-8 py-6">
                     <h2 class="text-2xl font-bold text-white flex items-center">
                         <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -157,14 +157,14 @@
                             <!-- Upload Area (Hidden when preview is shown) -->
                             <div id="upload-area" class="flex justify-center px-6 py-8 border-2 border-dashed border-gray-300 rounded-2xl transition-all duration-300 hover:border-gov-blue hover:bg-gov-blue/5 bg-gradient-to-br from-gray-50 to-white">
                                 <div class="text-center space-y-4">
-                                    <div class="mx-auto flex items-center justify-center w-16 h-16 bg-gradient-to-br from-gov-blue to-blue-700 rounded-2xl">
+                                    <div class="mx-auto flex items-center justify-center w-16 h-16 bg-blue-600 hover:bg-blue-700 rounded-2xl">
                                         <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                         </svg>
                                     </div>
                                     <div class="space-y-2">
                                         <label for="logo" class="relative cursor-pointer">
-                                            <span class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-gov-blue to-blue-700 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-gov-blue transition-all duration-200 shadow-lg hover:shadow-xl">
+                                            <span class="inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-gov-blue transition-all duration-200 shadow-lg hover:shadow-xl">
                                                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
                                                 </svg>
@@ -224,7 +224,7 @@
                                                         </svg>
                                                         Ganti Logo
                                                     </label>
-                                                    <input id="logo-change" name="logo" type="file" class="sr-only" accept="image/*">
+                                                    <input id="logo-change" name="logo_change" type="file" class="sr-only" accept="image/*">
                                                     
                                                     <!-- Remove Logo Button -->
                                                     <button type="button" id="remove-logo" class="inline-flex items-center px-3 py-2 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-all duration-200">
@@ -262,25 +262,25 @@
                     </div>
 
                     <!-- Professional Action Buttons -->
-                    <div class="flex items-center justify-between pt-8 border-t border-gray-200/60">
-                        <div class="text-sm text-gray-500">
+                    <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between pt-8 border-t border-gray-200/60">
+                        <div class="text-sm text-gray-500 text-center md:text-left">
                             <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                             Semua data akan tersimpan dengan aman
                         </div>
-                        
-                        <div class="flex items-center space-x-4">
+
+                        <div class="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 w-full sm:w-auto">
                             <a href="{{ route('home') }}" 
-                               class="inline-flex items-center px-6 py-3 border-2 border-gray-200 text-gray-700 font-semibold rounded-xl hover:border-gray-300 hover:bg-gray-50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-300/50">
+                               class="inline-flex w-full sm:w-auto justify-center items-center px-6 py-3 border-2 border-gray-200 text-gray-700 font-semibold rounded-xl hover:border-gray-300 hover:bg-gray-50 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-gray-300/50">
                                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                                 </svg>
                                 Kembali
                             </a>
-                            
+
                             <button type="submit" 
-                                    class="inline-flex items-center px-8 py-3 bg-gradient-to-r from-gov-blue via-blue-600 to-blue-700 text-white font-bold rounded-xl hover:from-blue-700 hover:via-gov-blue hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-gov-blue/50 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200">
+                                    class="inline-flex w-full sm:w-auto justify-center items-center px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl hover:from-blue-700 hover:via-gov-blue hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-gov-blue/50 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200">
                                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                                 </svg>
